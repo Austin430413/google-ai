@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Search AI</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  text-align: center;
+}
+
+h1 {
+  margin-top: 90px;
+  font-size: 55px;
+}
+
+h1 span {
+  color: #4285f4;
+}
+
+.search {
+  margin: 30px auto;
+  width: 85%;
+  max-width: 650px;
+  display: flex;
+  background: white;
+  border-radius: 30px;
+  padding: 8px;
+}
+
+input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 15px;
+  font-size: 17px;
+  border-radius: 30px;
+}
+
+button {
+  border: none;
+  background: #4285f4;
+  color: white;
+  padding: 13px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:hover {
+  background: #2865c7;
+}
+
+.ai {
+  margin: 40px auto;
+  background: #1c293d;
+  padding: 25px;
+  border-radius: 18px;
+  width: 80%;
+  max-width: 600px;
+}
+
+#answer {
+  margin-top: 20px;
+  color: #d5e2f5;
+  line-height: 1.6;
+}
+</style>
+</head>
+
+<body>
+
+<h1><span>Search</span> AI</h1>
+<p>Search the web. Ask questions. Discover more.</p>
+
+<div class="search">
+  <input id="query" placeholder="Search anything...">
+  <button onclick="searchGoogle()">Search</button>
+</div>
+
+<div class="ai">
+  <h2>🤖 AI Assistant</h2>
+  <p>Ask me anything!</p>
+
+  <div class="search">
+    <input id="question" placeholder="Ask an AI question...">
+    <button onclick="askAI()">Ask</button>
+  </div>
+
+  <div id="answer">
+    Your AI answers will appear here.
+  </div>
+</div>
+
+<script>
+function searchGoogle() {
+  let q = document.getElementById("query").value;
+  if (!q.trim()) return;
+
+  window.open(
+    "https://www.google.com/search?q=" +
+    encodeURIComponent(q),
+    "_blank"
+  );
+}
+
+function askAI() {
+  let q = document.getElementById("question").value;
+  if (!q.trim()) return;
+
+  window.open(
+    "https://www.google.com/search?udm=50&q=" +
+    encodeURIComponent(q),
+    "_blank"
+  );
+
+  document.getElementById("answer").innerText =
+    "Opening Google's AI search for: " + q;
+}
+
+document.getElementById("query").addEventListener("keydown", e => {
+  if (e.key === "Enter") searchGoogle();
+});
+
+document.getElementById("question").addEventListener("keydown", e => {
+  if (e.key === "Enter") askAI();
+});
+</script>
+
+</body>
+</html>
